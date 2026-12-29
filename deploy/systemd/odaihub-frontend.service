@@ -1,0 +1,25 @@
+[Unit]
+Description=ODAIHUB Institute Directory - Frontend (Vite preview of production build)
+After=network.target odaihub-backend.service
+Wants=odaihub-backend.service
+PartOf=odaihub.target
+
+[Service]
+Type=simple
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@/frontend
+Environment=NODE_ENV=production
+# Serves frontend/dist on :3000 and proxies /api/v1, /static, /images to the
+# backend on :8000 (proxy rules come from vite.config.js).
+# Run "npm run build" (or deploy/update.sh) after pulling new code.
+ExecStart=@NODE@ @APP_DIR@/frontend/node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port 3000 --strictPort
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target odaihub.target

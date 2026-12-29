@@ -1,0 +1,6 @@
+[Unit]
+Description=ODAIHUB Institute Directory (backend + frontend)
+Wants=odaihub-backend.service odaihub-frontend.service
+
+[Install]
+WantedBy=multi-user.target

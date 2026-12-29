@@ -1,0 +1,24 @@
+[Unit]
+Description=ODAIHUB Institute Directory - Backend (FastAPI/Uvicorn)
+After=network.target
+PartOf=odaihub.target
+
+[Service]
+Type=simple
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@/backend
+EnvironmentFile=/etc/odaihub/backend.env
+# SQLite allows only one writer, so keep a single worker.
+ExecStart=@APP_DIR@/backend/.venv/bin/uvicorn app.main:app --host ${UVICORN_HOST} --port ${UVICORN_PORT} --workers 1 --proxy-headers
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/odaihub @APP_DIR@/backend/uploads @APP_DIR@/database
+
+[Install]
+WantedBy=multi-user.target odaihub.target
