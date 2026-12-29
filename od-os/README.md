@@ -3,6 +3,16 @@
 The full team system, built on top of the Institute Directory Portal. Everything the portal did still works;
 this folder is a separate copy, so the original project is not affected.
 
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | Python, FastAPI, served by Uvicorn |
+| Database | SQLite through SQLAlchemy; new tables and columns are added when the API starts |
+| Sign-in | JWT tokens, passwords hashed with bcrypt, optional two-step sign-in |
+| AI | Ollama on the same server, model `qwen2.5:1.5b` (see `deploy-ai/README.md`) |
+| Frontend | React 18, Vite 5, Tailwind CSS |
+
 ## Run it on this computer
 
 Backend (port 8100), from `od-os/backend`:
@@ -39,6 +49,9 @@ To move to another computer, copy that file too. Uploaded documents are kept in 
 Who sees what is set by the roles in **My Work → People & Roles**.
 
 Modules are described in `backend/app/services/od_modules.py`; add a field or a module there.
+
+**Home page.** Signed-in staff see one card for each section (Dashboard, OD Intelligence, Work, Marketing,
+Workspace, People, Learning, Internships, Finance, College directory, System). A card opens that section's pages.
 
 ## Added after the feature review
 

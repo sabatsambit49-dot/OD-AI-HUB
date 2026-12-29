@@ -7,6 +7,21 @@
 
 ---
 
+## OD OS (the full team system)
+
+The [`od-os/`](od-os/) folder holds **OD OS**, the OD AI Hub team system built on top of this portal: work and
+projects, marketing, people, learning, internships, finance, and AI agents you can teach your own answers.
+
+- **Backend:** Python, FastAPI, SQLAlchemy, SQLite, Uvicorn
+- **Frontend:** React 18, Vite 5, Tailwind CSS
+- **AI:** Ollama with `qwen2.5:1.5b`, on your own server
+- **Ports:** website 3100, API 8100
+
+Setup and Linux deployment are in [`od-os/README.md`](od-os/README.md). The rest of this page describes the
+original Institute Directory Portal.
+
+---
+
 ## 🚀 What This Project Does
 
 The **ODAIHUB Institute Directory Portal** is a React + FastAPI full-stack web application that provides:
