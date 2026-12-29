@@ -1,0 +1,6 @@
+[Unit]
+Description=OD OS (API + website)
+Wants=od-os-backend.service od-os-web.service
+
+[Install]
+WantedBy=multi-user.target

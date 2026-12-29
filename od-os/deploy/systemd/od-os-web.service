@@ -1,0 +1,21 @@
+[Unit]
+Description=OD OS - website
+After=network.target od-os-backend.service
+Wants=od-os-backend.service
+PartOf=od-os.target
+
+[Service]
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@/frontend
+Environment=NODE_ENV=production
+# Port 3100; forwards /api/v1 to the API on 8100. Put HTTPS in front before using it over the internet.
+ExecStart=@NODE@ @APP_DIR@/frontend/node_modules/vite/bin/vite.js preview --host 0.0.0.0 --port 3100 --strictPort
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target od-os.target

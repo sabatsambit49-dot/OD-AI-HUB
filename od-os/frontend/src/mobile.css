@@ -1,0 +1,43 @@
+/* Phone layout. It follows the screen width, so turning the phone or resizing the window switches it at once. */
+@media screen and (max-width: 639px) {
+  /* tighter spacing, smaller headings */
+  #root main, #root [class*="max-w-screen"] { padding-left: 0.75rem; padding-right: 0.75rem; }
+  #root [class*="max-w-screen"] { padding-top: 1rem; padding-bottom: 1rem; }
+  #root .text-4xl, #root .text-5xl:not(.material-symbols-outlined) { font-size: 1.6rem; line-height: 2rem; }
+  #root h1.text-3xl, #root h2.text-3xl { font-size: 1.4rem; line-height: 1.8rem; }
+  #root .p-8 { padding: 1.1rem; }
+  #root .p-6 { padding: 0.9rem; }
+  #root .p-12, #root .p-16 { padding: 1.5rem 1rem; }
+  #root .mb-8 { margin-bottom: 1rem; }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  #root input:not([type="checkbox"]):not([type="radio"]), #root select, #root textarea { font-size: 16px; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* rows of tabs slide sideways instead of stacking */
+  #root [role="tablist"], #root .swipe-row { flex-wrap: nowrap; overflow-x: auto; }
+  #root [role="tablist"] > *, #root .swipe-row > * { flex: 0 0 auto; white-space: nowrap; }
+
+  /* a page header's buttons sit two to a row */
+  #root .action-grid { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0.5rem; }
+  #root .action-grid > *, #root .action-grid > * > button { width: 100%; justify-content: center; }
+
+  /* every table becomes a list of cards */
+  #root table, #root tbody, #root tfoot, #root tr, #root td { display: block; width: auto; }
+  #root table { min-width: 0; }
+  #root thead, #root thead tr { display: block; }
+  #root thead th { display: none; }
+  #root thead th:has(input) { display: block; text-align: left; padding: 0.5rem 0.75rem; }
+  #root thead th:has(input)::after { content: " Select all"; font-weight: 600; }
+  #root tbody tr { padding: 0.5rem 0; margin-bottom: 0.5rem; border: 1px solid rgba(166, 90, 58, 0.18); border-radius: 0.9rem; background: #fff; }
+  #root td { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.4rem; padding: 0.25rem 0.75rem; text-align: right; overflow-wrap: anywhere; }
+  #root td.hidden { display: none; }
+  #root td:empty { display: none; }
+  #root td::before { content: attr(data-label); margin-right: auto; text-align: left; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.6; }
+  #root td[data-label=""] { justify-content: flex-start; text-align: left; }
+  #root td[data-label=""]::before { content: none; }
+
+  /* dialogs slide up from the bottom and use the full width */
+  .sheet-backdrop { align-items: flex-end; padding: 0; }
+  .sheet { max-width: 100%; max-height: 92dvh; border-radius: 1.25rem 1.25rem 0 0; }
+}

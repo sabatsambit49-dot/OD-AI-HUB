@@ -1,0 +1,7 @@
+node_modules/
+dist/
+__pycache__/
+.secret_key
+database/*.db*
+backend/private_files/
+local-login.txt

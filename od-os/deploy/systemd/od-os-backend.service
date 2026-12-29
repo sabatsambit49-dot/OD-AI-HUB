@@ -1,0 +1,21 @@
+[Unit]
+Description=OD OS - API
+After=network.target
+PartOf=od-os.target
+
+[Service]
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@/backend
+EnvironmentFile=/etc/od-os/backend.env
+# One worker: SQLite has one writer, and the AI queue and scheduler run inside it.
+ExecStart=@APP_DIR@/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8100 --workers 1
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target od-os.target
